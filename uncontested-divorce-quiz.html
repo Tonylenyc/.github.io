@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uncontested Divorce Training Quiz</title>
+    <style>
+        /* CSS for Styling the Quiz */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .question-block h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .option-label {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .option-label:hover {
+            background-color: #f0f0f0;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 2px solid #0056b3;
+            font-size: 1.2em;
+            text-align: center;
+            display: none; /* Hidden until submission */
+        }
+        /* Styles for showing correct/incorrect answers */
+        .correct-answer {
+            background-color: #e6ffed; /* Light green for correct */
+            border: 1px solid #00c853;
+        }
+        .incorrect-selection {
+            background-color: #ffeded; /* Light red for incorrect selection */
+            border: 1px solid #d32f2f;
+        }
+        .rationale {
+            margin-top: 10px;
+            font-size: 0.9em;
+            padding: 8px;
+            border-left: 3px solid #007bff;
+            background-color: #f9f9ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Uncontested Divorce Training Quiz</h1>
+
+    <form id="quiz-form">
+        <div id="quiz-output"></div>
+
+        <button type="submit">Submit Quiz and See Results</button>
+    </form>
+
+    <div id="results" class="results">
+        <h2>Quiz Results</h2>
+        <p>You scored <span id="score-display"></span> out of 10.</p>
+    </div>
+</div>
+
+<script>
+    // JavaScript for Quiz Logic
+    const quizData = {
+        "questions": [
+            {
+                "questionNumber": 1,
+                "question": "According to the training, what is the single defining prerequisite for a divorce to be classified as 'uncontested'?",
+                "answerOptions": [
+                    { "text": "The couple has been separated for a minimum of 6 months.", "rationale": "While a separation period may be a legal requirement in some jurisdictions, the training specifies that the essential element for an uncontested divorce is a complete and final agreement on all issues.", "isCorrect": false },
+                    { "text": "Both parties must have reached a complete and final agreement on every single issue.", "rationale": "This is the core definition provided in the training; without a full agreement on every issue, the divorce is contested.", "isCorrect": true },
+                    { "text": "The divorce must involve only financial matters and no children.", "rationale": "Uncontested divorces can and often do involve children and related 'People Issues,' as long as the agreement is complete.", "isCorrect": false },
+                    { "text": "Only one party has filed the divorce petition with the court.", "rationale": "The filing party does not determine the status; the status is based on the parties' agreement or lack thereof.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 2,
+                "question": "The agreement checklist organizes issues into 'People Issues' and what other primary category?",
+                "answerOptions": [
+                    { "text": "Jurisdictional Issues", "rationale": "While jurisdiction is a legal consideration, it is not one of the two main content categories the training uses for the checklist of required agreements.", "isCorrect": false },
+                    { "text": "Custody and Support", "rationale": "Custody and Support are sub-topics that fall under the 'People Issues' category, not a separate main category.", "isCorrect": false },
+                    { "text": "Property and Debt", "rationale": "The training clearly separates the agreement checklist into 'People Issues' and 'Property and Debt' to ensure all topics are covered.", "isCorrect": true },
+                    { "text": "Procedural Issues", "rationale": "Procedural Issues relate to the filing and court process, but the checklist focuses on the substantive agreements needed to finalize the divorce.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 3,
+                "question": "Which of the following topics is specifically listed under the 'People Issues' section of the agreement checklist?",
+                "answerOptions": [
+                    { "text": "Marital Home", "rationale": "The Marital Home is a tangible asset and therefore falls under the 'Property and Debt' section.", "isCorrect": false },
+                    { "text": "Retirement/Pensions", "rationale": "Retirement accounts are assets and fall under the 'Property and Debt' section.", "isCorrect": false },
+                    { "text": "Spousal Support/Alimony", "rationale": "Spousal Support, along with Child Custody and Child Support, are the key components listed under 'People Issues.'", "isCorrect": true },
+                    { "text": "Marital Debt", "rationale": "Marital Debt is a financial liability and falls under the 'Property and Debt' section.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 4,
+                "question": "What is the specialized legal document mentioned in the training that is necessary to divide certain retirement assets?",
+                "answerOptions": [
+                    { "text": "MARS (Marital Asset Resolution Statement)", "rationale": "This is not the term used in the training for dividing retirement assets; the actual required order has a different acronym.", "isCorrect": false },
+                    { "text": "QDRO (Qualified Domestic Relations Order)", "rationale": "A QDRO is explicitly mentioned in the training as a necessary, complex step for dividing retirement/pension assets without incurring penalties.", "isCorrect": true },
+                    { "text": "Deed of Trust and Assignment", "rationale": "A Deed of Trust is typically related to real estate, not the division of retirement accounts.", "isCorrect": false },
+                    { "text": "Final Decree of Dissolution", "rationale": "The Final Decree is the court order that concludes the entire divorce case, but a QDRO is a separate, required document for retirement division.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 5,
+                "question": "What is the primary goal of using 'expert knowledge,' such as mentioning the need for a QDRO, when speaking with a Potential New Client (PNC)?",
+                "answerOptions": [
+                    { "text": "To immediately file the QDRO to speed up the process.", "rationale": "The QDRO cannot be filed until the agreement is finalized and the divorce is underway; the immediate goal is demonstrating expertise to the client.", "isCorrect": false },
+                    { "text": "To educate the PNC on complexity and position the firm as the necessary expert.", "rationale": "The training highlights that using specific knowledge shows the PNC the process is complex, justifying the firm's role and leading to a conversion to a paid consultation.", "isCorrect": true },
+                    { "text": "To discourage the client from pursuing an uncontested divorce.", "rationale": "The goal is conversion and moving forward with the case, not discouraging the client from the uncontested path.", "isCorrect": false },
+                    { "text": "To guarantee the court will approve the final agreement.", "rationale": "Court approval is not guaranteed, but showing expertise helps to secure the client first.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 6,
+                "question": "What is the **first** stage in the three-stage process for an Uncontested Divorce?",
+                "answerOptions": [
+                    { "text": "Waiting Period", "rationale": "The Waiting Period is the second stage, occurring after the initial agreement and filing.", "isCorrect": false },
+                    { "text": "Final Decree", "rationale": "The Final Decree is the third and final stage, concluding the process.", "isCorrect": false },
+                    { "text": "Agreement & Filing", "rationale": "The process begins with reaching the full agreement on all issues, followed by the formal filing of the paperwork with the court.", "isCorrect": true },
+                    { "text": "Discovery and Negotiation", "rationale": "Discovery and negotiation are typically part of a contested, not uncontested, divorce.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 7,
+                "question": "The second stage in the uncontested divorce process, which takes place after the initial paperwork is submitted, is known as the:",
+                "answerOptions": [
+                    { "text": "Mediation Phase", "rationale": "Mediation is a tool for reaching an agreement, typically occurring before or during the initial filing phase of a contested case, not the statutory second stage of an uncontested one.", "isCorrect": false },
+                    { "text": "Waiting Period", "rationale": "As per the training, the Waiting Period is the mandated second stage of the process, following the Agreement & Filing stage.", "isCorrect": true },
+                    { "text": "Court Hearing Stage", "rationale": "A court hearing, if required, would typically be part of the final decree stage, not the entirety of the second stage.", "isCorrect": false },
+                    { "text": "Asset Appraisal Phase", "rationale": "Asset appraisal is part of the agreement-reaching phase, focusing on property valuation, not a distinct stage after filing.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 8,
+                "question": "Which issue, if unresolved, would **most directly** prevent a divorce from being classified as uncontested?",
+                "answerOptions": [
+                    { "text": "Disagreement on the division of a single bank account.", "rationale": "Any single disagreement, including a financial one, means the parties have not agreed on 'every single issue,' thereby making the divorce contested.", "isCorrect": true },
+                    { "text": "One party has changed their mind about the divorce itself.", "rationale": "While significant, the definition focuses on the agreement on *issues* once the divorce is initiated, not the decision to divorce.", "isCorrect": false },
+                    { "text": "The couple has been married for fewer than five years.", "rationale": "The length of the marriage is irrelevant to the 'uncontested' status, which is solely about the level of agreement.", "isCorrect": false },
+                    { "text": "The divorce petition was filed in the wrong county.", "rationale": "This is a procedural error that must be corrected, but it does not change the parties' underlying agreement on the substantive issues.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 9,
+                "question": "Which item from the agreement checklist would fall under the 'Property and Debt' category?",
+                "answerOptions": [
+                    { "text": "Child Custody", "rationale": "Child Custody is a 'People Issue' as it relates to the children.", "isCorrect": false },
+                    { "text": "Child Support", "rationale": "Child Support is a 'People Issue' as it relates to the children's financial needs.", "isCorrect": false },
+                    { "text": "Marital Debt", "rationale": "Marital Debt is a financial liability and is listed under the 'Property and Debt' section of the checklist.", "isCorrect": true },
+                    { "text": "Spousal Support", "rationale": "Spousal Support is a 'People Issue' as it relates to the financial support of a former spouse.", "isCorrect": false }
+                ]
+            },
+            {
+                "questionNumber": 10,
+                "question": "What is the final stage of the uncontested divorce process, after the Waiting Period has elapsed?",
+                "answerOptions": [
+                    { "text": "Agreement & Filing", "rationale": "Agreement & Filing is the first stage of the process.", "isCorrect": false },
+                    { "text": "Final Decree", "rationale": "The Final Decree is the court's official order that legally dissolves the marriage, which is the final stage of the process.", "isCorrect": true },
+                    { "text": "QDRO Preparation", "rationale": "QDRO preparation is a step that happens concurrently with or after the agreement, but it is not the name of the final stage of the process.", "isCorrect": false },
+                    { "text": "Post-Divorce Audit", "rationale": "A post-divorce audit is not a formal stage of the legal process itself.", "isCorrect": false }
+                ]
+            }
+        ]
+    };
+
+    const quizOutput = document.getElementById('quiz-output');
+    const quizForm = document.getElementById('quiz-form');
+    const resultsDiv = document.getElementById('results');
+    const scoreDisplay = document.getElementById('score-display');
+
+    function renderQuiz() {
+        quizData.questions.forEach(q => {
+            const questionBlock = document.createElement('div');
+            questionBlock.className = 'question-block';
+            questionBlock.innerHTML = `<h3>${q.questionNumber}. ${q.question}</h3>`;
+            
+            q.answerOptions.forEach((option, index) => {
+                const optionId = `q${q.questionNumber}-o${index}`;
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `question${q.questionNumber}`;
+                radio.id = optionId;
+                radio.value = index;
+
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                label.htmlFor = optionId;
+                label.textContent = option.text;
+                
+                questionBlock.appendChild(radio);
+                questionBlock.appendChild(label);
+            });
+            quizOutput.appendChild(questionBlock);
+        });
+    }
+
+    function submitQuiz(event) {
+        event.preventDefault();
+        let score = 0;
+        
+        quizData.questions.forEach((q, qIndex) => {
+            const selectedOptionIndex = document.querySelector(`input[name="question${q.questionNumber}"]:checked`)?.value;
+            const questionBlock = document.querySelectorAll('.question-block')[qIndex];
+            
+            // Clear previous highlighting
+            questionBlock.querySelectorAll('.option-label').forEach(label => {
+                label.classList.remove('correct-answer', 'incorrect-selection');
+                const existingRationale = label.nextElementSibling;
+                if (existingRationale && existingRationale.className === 'rationale') {
+                    existingRationale.remove();
+                }
+            });
+
+            q.answerOptions.forEach((option, oIndex) => {
+                const label = questionBlock.querySelector(`label[for="q${q.questionNumber}-o${oIndex}"]`);
+                
+                // Show Correct Answer
+                if (option.isCorrect) {
+                    label.classList.add('correct-answer');
+                    
+                    // Add Rationale
+                    const rationaleDiv = document.createElement('div');
+                    rationaleDiv.className = 'rationale';
+                    rationaleDiv.innerHTML = `<strong>Correct Rationale:</strong> ${option.rationale}`;
+                    label.after(rationaleDiv);
+                }
+
+                // Check User's Selection
+                if (selectedOptionIndex !== undefined && parseInt(selectedOptionIndex) === oIndex) {
+                    if (option.isCorrect) {
+                        score++;
+                    } else {
+                        label.classList.add('incorrect-selection');
+                    }
+                }
+            });
+        });
+
+        scoreDisplay.textContent = score;
+        resultsDiv.style.display = 'block';
+
+        // Scroll to the results
+        resultsDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize the quiz when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuiz();
+        quizForm.addEventListener('submit', submitQuiz);
+    });
+
+</script>
+
+</body>
+</html>
